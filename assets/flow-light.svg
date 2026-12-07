@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" role="img" aria-labelledby="title desc">
   <title id="title">chatgpt-auth-for-responses の仕組み</title>
-  <desc id="desc">codex login が保存した ~/.codex/auth.json を @ratetedev/chatgpt-auth-for-responses が読み取り、トークンを更新して imagegen CLI や自作の Bun アプリへ渡し、ChatGPT の非公開 Responses API と Image API を呼び出す流れ。</desc>
+  <desc id="desc">codex login の auth.json を @ratetedev/chatgpt-auth-for-responses が読み取ってトークンを更新し、imagegen CLI や各種アプリ・スキルから ChatGPT API（Responses・Images）を呼び出す流れ。</desc>
   <defs>
     <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M1.5 1.5 L8.5 5 L1.5 8.5 Z" fill="#6e7781"/>
@@ -8,66 +8,60 @@
     <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M1.5 1.5 L8.5 5 L1.5 8.5 Z" fill="#108a65"/>
     </marker>
+    <marker id="arr-refresh" viewBox="0 0 8 8" refX="5.5" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M1 1.2 L6.5 4 L1 6.8 Z" fill="#108a65"/>
+    </marker>
   </defs>
-  <rect width="880" height="250" fill="#ffffff"/>
+  <rect width="860" height="230" fill="#ffffff"/>
 
-  <rect x="18" y="54" width="156" height="142" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(82 70) scale(1.1667)" fill="none" stroke="#59636e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/>
-    <path d="M15 9h.01"/>
-  </g>
-  <text x="96" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">codex login</text>
-  <rect x="30" y="136" width="132" height="24" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-  <text x="96" y="152" text-anchor="middle" font-size="11" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">~/.codex/auth.json</text>
-  <text x="96" y="180" text-anchor="middle" font-size="11.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">認証をローカル保存</text>
+  <rect x="16" y="45" width="152" height="140" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="92" cy="84" r="21" fill="#ffffff" stroke="#d0d7de" stroke-width="1.25"/>
+  <svg x="79" y="71" width="26" height="26" viewBox="0 0 24 24" color="#10A37F"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.217 19.384a3.501 3.501 0 0 0 6.783 -1.217v-5.167l-6 -3.35"/><path d="M5.214 15.014a3.501 3.501 0 0 0 4.446 5.266l4.34 -2.534v-6.946"/><path d="M6 7.63c-1.391 -.236 -2.787 .395 -3.534 1.689a3.474 3.474 0 0 0 1.271 4.745l4.263 2.514l6 -3.348"/><path d="M12.783 4.616a3.501 3.501 0 0 0 -6.783 1.217v5.067l6 3.45"/><path d="M18.786 8.986a3.501 3.501 0 0 0 -4.446 -5.266l-4.34 2.534v6.946"/><path d="M18 16.302c1.391 .236 2.787 -.395 3.534 -1.689a3.474 3.474 0 0 0 -1.271 -4.745l-4.308 -2.514l-5.955 3.42"/></g></svg>
+  <text x="92" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">codex login</text>
+  <rect x="44" y="141" width="96" height="24" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="92" y="157" text-anchor="middle" font-size="11" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">auth.json</text>
 
-  <path d="M176 125 L206 125" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+  <path d="M170 115 L202 115" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
 
-  <rect x="210" y="42" width="236" height="166" rx="14" fill="#eefbf6" stroke="#108a65" stroke-width="1.75"/>
-  <rect x="262" y="54" width="132" height="22" rx="11" fill="#108a65"/>
-  <text x="328" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">認証・API ライブラリ</text>
-  <g transform="translate(314 84) scale(1.1667)" fill="none" stroke="#0d6e50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/>
-    <path d="M15 19l2 2l4 -4"/>
-  </g>
-  <text x="328" y="132" text-anchor="middle" font-size="11.5" fill="#0d6e50" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">@ratetedev/</text>
-  <text x="328" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">chatgpt-auth-for-responses</text>
-  <rect x="228" y="166" width="200" height="26" rx="6" fill="#ffffff" stroke="#108a65" stroke-opacity="0.45" stroke-width="1"/>
-  <text x="328" y="183" text-anchor="middle" font-size="11.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">トークン更新・ヘッダー付与</text>
+  <rect x="206" y="32" width="230" height="166" rx="16" fill="#eefbf6" stroke="#108a65" stroke-width="1.75"/>
+  <circle cx="321" cy="89" r="24" fill="#ffffff" stroke="#108a65" stroke-width="1.5"/>
+  <path d="M292.4 72.5 A33 33 0 0 1 349.6 72.5" fill="none" stroke="#108a65" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arr-refresh)"/>
+  <path d="M349.6 105.5 A33 33 0 0 1 292.4 105.5" fill="none" stroke="#108a65" stroke-width="1.75" stroke-linecap="round" marker-end="url(#arr-refresh)"/>
+  <svg x="308" y="76" width="26" height="26" viewBox="0 0 24 24" color="#1F2328"><path fill="currentColor" d="M12 22.596c6.628 0 12-4.338 12-9.688 0-3.318-2.057-6.248-5.219-7.986-1.286-.715-2.297-1.357-3.139-1.89C14.058 2.025 13.08 1.404 12 1.404c-1.097 0-2.334.785-3.966 1.821a49.92 49.92 0 0 1-2.816 1.697C2.057 6.66 0 9.59 0 12.908c0 5.35 5.372 9.687 12 9.687v.001ZM10.599 4.715c.334-.759.503-1.58.498-2.409 0-.145.202-.187.23-.029.658 2.783-.902 4.162-2.057 4.624-.124.048-.199-.121-.103-.209a5.763 5.763 0 0 0 1.432-1.977Zm2.058-.102a5.82 5.82 0 0 0-.782-2.306v-.016c-.069-.123.086-.263.185-.172 1.962 2.111 1.307 4.067.556 5.051-.082.103-.23-.003-.189-.126a5.85 5.85 0 0 0 .23-2.431Zm1.776-.561a5.727 5.727 0 0 0-1.612-1.806v-.014c-.112-.085-.024-.274.114-.218 2.595 1.087 2.774 3.18 2.459 4.407a.116.116 0 0 1-.049.071.11.11 0 0 1-.153-.026.122.122 0 0 1-.022-.083 5.891 5.891 0 0 0-.737-2.331Zm-5.087.561c-.617.546-1.282.76-2.063 1-.117 0-.195-.078-.156-.181 1.752-.909 2.376-1.649 2.999-2.778 0 0 .155-.118.188.085 0 .304-.349 1.329-.968 1.874Zm4.945 11.237a2.957 2.957 0 0 1-.937 1.553c-.346.346-.8.565-1.286.62a2.178 2.178 0 0 1-1.327-.62 2.955 2.955 0 0 1-.925-1.553.244.244 0 0 1 .064-.198.234.234 0 0 1 .193-.069h3.965a.226.226 0 0 1 .19.07c.05.053.073.125.063.197Zm-5.458-2.176a1.862 1.862 0 0 1-2.384-.245 1.98 1.98 0 0 1-.233-2.447c.207-.319.503-.566.848-.713a1.84 1.84 0 0 1 1.092-.11c.366.075.703.261.967.531a1.98 1.98 0 0 1 .408 2.114 1.931 1.931 0 0 1-.698.869v.001Zm8.495.005a1.86 1.86 0 0 1-2.381-.253 1.964 1.964 0 0 1-.547-1.366c0-.384.11-.76.32-1.079.207-.319.503-.567.849-.713a1.844 1.844 0 0 1 1.093-.108c.367.076.704.262.968.534a1.98 1.98 0 0 1 .4 2.117 1.932 1.932 0 0 1-.702.868Z"/></svg>
+  <text x="321" y="148" text-anchor="middle" font-size="11.5" fill="#0d6e50" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">@ratetedev/</text>
+  <text x="321" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">chatgpt-auth-for-responses</text>
 
-  <path d="M448 112 C468 112 468 68 488 68 L492 68" fill="none" stroke="#108a65" stroke-width="1.8" marker-end="url(#arr-accent)"/>
-  <path d="M448 138 C468 138 468 182 488 182 L492 182" fill="none" stroke="#108a65" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <path d="M438 102 C458 102 458 62 476 62 L480 62" fill="none" stroke="#108a65" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <path d="M438 128 C458 128 458 168 476 168 L480 168" fill="none" stroke="#108a65" stroke-width="1.8" marker-end="url(#arr-accent)"/>
 
-  <rect x="496" y="24" width="180" height="88" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(510 55) scale(1.0833)" fill="none" stroke="#0d6e50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M15 8h.01"/>
-    <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"/>
-    <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/>
-    <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/>
-  </g>
-  <text x="546" y="61" font-size="13.5" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">imagegen CLI</text>
-  <text x="546" y="83" font-size="10.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">画像を生成・参照編集</text>
+  <rect x="484" y="20" width="186" height="84" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="502" y="38" width="52" height="48" rx="8" fill="#ffffff" stroke="#108a65" stroke-opacity="0.55" stroke-width="1.25"/>
+  <rect x="507" y="43" width="42" height="32" rx="4" fill="#e6f6ef"/>
+  <circle cx="518" cy="53" r="4.2" fill="#f59e0b"/>
+  <path d="M507 75 L519 61 L529 70 L538 56 L549 75 Z" fill="#34d399"/>
+  <path d="M507 75 L521 63 L533 75 Z" fill="#108a65"/>
+  <text x="568" y="57" font-size="14" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">imagegen</text>
+  <rect x="568" y="66" width="38" height="20" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="587" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">CLI</text>
 
-  <rect x="496" y="138" width="180" height="88" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(510 169) scale(1.0833)" fill="none" stroke="#0d6e50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 8l-4 4l4 4"/>
-    <path d="M17 8l4 4l-4 4"/>
-    <path d="M14 4l-4 16"/>
-  </g>
-  <text x="546" y="175" font-size="13" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Bun アプリ</text>
-  <text x="546" y="197" font-size="10.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Responses / 画像 API</text>
+  <rect x="484" y="126" width="186" height="84" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="527" y="138" width="28" height="28" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <svg x="532" y="143" width="18" height="18" viewBox="0 0 24 24" color="#1F2328"><path fill="currentColor" d="M12 22.596c6.628 0 12-4.338 12-9.688 0-3.318-2.057-6.248-5.219-7.986-1.286-.715-2.297-1.357-3.139-1.89C14.058 2.025 13.08 1.404 12 1.404c-1.097 0-2.334.785-3.966 1.821a49.92 49.92 0 0 1-2.816 1.697C2.057 6.66 0 9.59 0 12.908c0 5.35 5.372 9.687 12 9.687v.001ZM10.599 4.715c.334-.759.503-1.58.498-2.409 0-.145.202-.187.23-.029.658 2.783-.902 4.162-2.057 4.624-.124.048-.199-.121-.103-.209a5.763 5.763 0 0 0 1.432-1.977Zm2.058-.102a5.82 5.82 0 0 0-.782-2.306v-.016c-.069-.123.086-.263.185-.172 1.962 2.111 1.307 4.067.556 5.051-.082.103-.23-.003-.189-.126a5.85 5.85 0 0 0 .23-2.431Zm1.776-.561a5.727 5.727 0 0 0-1.612-1.806v-.014c-.112-.085-.024-.274.114-.218 2.595 1.087 2.774 3.18 2.459 4.407a.116.116 0 0 1-.049.071.11.11 0 0 1-.153-.026.122.122 0 0 1-.022-.083 5.891 5.891 0 0 0-.737-2.331Zm-5.087.561c-.617.546-1.282.76-2.063 1-.117 0-.195-.078-.156-.181 1.752-.909 2.376-1.649 2.999-2.778 0 0 .155-.118.188.085 0 .304-.349 1.329-.968 1.874Zm4.945 11.237a2.957 2.957 0 0 1-.937 1.553c-.346.346-.8.565-1.286.62a2.178 2.178 0 0 1-1.327-.62 2.955 2.955 0 0 1-.925-1.553.244.244 0 0 1 .064-.198.234.234 0 0 1 .193-.069h3.965a.226.226 0 0 1 .19.07c.05.053.073.125.063.197Zm-5.458-2.176a1.862 1.862 0 0 1-2.384-.245 1.98 1.98 0 0 1-.233-2.447c.207-.319.503-.566.848-.713a1.84 1.84 0 0 1 1.092-.11c.366.075.703.261.967.531a1.98 1.98 0 0 1 .408 2.114 1.931 1.931 0 0 1-.698.869v.001Zm8.495.005a1.86 1.86 0 0 1-2.381-.253 1.964 1.964 0 0 1-.547-1.366c0-.384.11-.76.32-1.079.207-.319.503-.567.849-.713a1.844 1.844 0 0 1 1.093-.108c.367.076.704.262.968.534a1.98 1.98 0 0 1 .4 2.117 1.932 1.932 0 0 1-.702.868Z"/></svg>
+  <rect x="563" y="138" width="28" height="28" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <svg x="568" y="143" width="18" height="18" viewBox="0 0 24 24" color="#D97757"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>
+  <rect x="599" y="138" width="28" height="28" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <svg x="604" y="143" width="18" height="18" viewBox="0 0 24 24" color="#2563EB"><path fill="currentColor" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>
+  <text x="577" y="191" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">アプリ / スキル</text>
 
-  <path d="M678 68 C694 68 694 112 710 112 L714 112" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
-  <path d="M678 182 C694 182 694 138 710 138 L714 138" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+  <path d="M672 62 C686 62 686 102 700 102 L704 102" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+  <path d="M672 168 C686 168 686 128 700 128 L704 128" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
 
-  <rect x="718" y="42" width="144" height="166" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(776 58) scale(1.1667)" fill="none" stroke="#59636e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878"/>
-  </g>
-  <text x="790" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">ChatGPT</text>
-  <text x="790" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">非公開 API</text>
-  <rect x="734" y="142" width="112" height="22" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-  <text x="790" y="157" text-anchor="middle" font-size="10.5" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">Responses API</text>
-  <rect x="734" y="170" width="112" height="22" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-  <text x="790" y="185" text-anchor="middle" font-size="10.5" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">Image API</text>
+  <rect x="708" y="32" width="136" height="166" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="776" cy="74" r="24" fill="#ffffff" stroke="#108a65" stroke-opacity="0.65" stroke-width="1.5"/>
+  <svg x="760" y="58" width="32" height="32" viewBox="0 0 24 24" color="#10A37F"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.217 19.384a3.501 3.501 0 0 0 6.783 -1.217v-5.167l-6 -3.35"/><path d="M5.214 15.014a3.501 3.501 0 0 0 4.446 5.266l4.34 -2.534v-6.946"/><path d="M6 7.63c-1.391 -.236 -2.787 .395 -3.534 1.689a3.474 3.474 0 0 0 1.271 4.745l4.263 2.514l6 -3.348"/><path d="M12.783 4.616a3.501 3.501 0 0 0 -6.783 1.217v5.067l6 3.45"/><path d="M18.786 8.986a3.501 3.501 0 0 0 -4.446 -5.266l-4.34 2.534v6.946"/><path d="M18 16.302c1.391 .236 2.787 -.395 3.534 -1.689a3.474 3.474 0 0 0 -1.271 -4.745l-4.308 -2.514l-5.955 3.42"/></g></svg>
+  <text x="776" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">ChatGPT API</text>
+  <rect x="728" y="132" width="96" height="22" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="776" y="147" text-anchor="middle" font-size="10.5" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">Responses</text>
+  <rect x="728" y="160" width="96" height="22" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="776" y="175" text-anchor="middle" font-size="10.5" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">Images</text>
 </svg>
