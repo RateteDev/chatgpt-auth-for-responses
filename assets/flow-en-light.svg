@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">How chatgpt-auth-for-responses works</title>
+  <desc id="desc">codex login saves credentials to ~/.codex/auth.json, @ratetedev/chatgpt-auth-for-responses refreshes tokens and attaches headers for imagegen CLI or Bun apps, and requests go to ChatGPT private Responses and Image APIs.</desc>
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5 Z" fill="#6e7781"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5 Z" fill="#108a65"/>
+    </marker>
+  </defs>
+  <rect width="880" height="250" fill="#ffffff"/>
+
+  <rect x="18" y="54" width="156" height="142" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(82 70) scale(1.1667)" fill="none" stroke="#59636e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/>
+    <path d="M15 9h.01"/>
+  </g>
+  <text x="96" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">codex login</text>
+  <rect x="30" y="136" width="132" height="24" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="96" y="152" text-anchor="middle" font-size="11" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">~/.codex/auth.json</text>
+  <text x="96" y="180" text-anchor="middle" font-size="11.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Save auth locally</text>
+
+  <path d="M176 125 L206 125" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <rect x="210" y="42" width="236" height="166" rx="14" fill="#eefbf6" stroke="#108a65" stroke-width="1.75"/>
+  <rect x="262" y="54" width="132" height="22" rx="11" fill="#108a65"/>
+  <text x="328" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Auth &amp; API library</text>
+  <g transform="translate(314 84) scale(1.1667)" fill="none" stroke="#0d6e50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/>
+    <path d="M15 19l2 2l4 -4"/>
+  </g>
+  <text x="328" y="132" text-anchor="middle" font-size="11.5" fill="#0d6e50" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">@ratetedev/</text>
+  <text x="328" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">chatgpt-auth-for-responses</text>
+  <rect x="228" y="166" width="200" height="26" rx="6" fill="#ffffff" stroke="#108a65" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="328" y="183" text-anchor="middle" font-size="11.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Refresh token &amp; headers</text>
+
+  <path d="M448 112 C468 112 468 68 488 68 L492 68" fill="none" stroke="#108a65" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <path d="M448 138 C468 138 468 182 488 182 L492 182" fill="none" stroke="#108a65" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <rect x="496" y="24" width="180" height="88" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(510 55) scale(1.0833)" fill="none" stroke="#0d6e50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 8h.01"/>
+    <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"/>
+    <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/>
+    <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/>
+  </g>
+  <text x="546" y="61" font-size="13.5" font-weight="700" fill="#1f2328" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">imagegen CLI</text>
+  <text x="546" y="83" font-size="10.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Generate &amp; edit images</text>
+
+  <rect x="496" y="138" width="180" height="88" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(510 169) scale(1.0833)" fill="none" stroke="#0d6e50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 8l-4 4l4 4"/>
+    <path d="M17 8l4 4l-4 4"/>
+    <path d="M14 4l-4 16"/>
+  </g>
+  <text x="546" y="175" font-size="13" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Bun apps</text>
+  <text x="546" y="197" font-size="10.5" fill="#59636e" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Responses / Image API</text>
+
+  <path d="M678 68 C694 68 694 112 710 112 L714 112" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+  <path d="M678 182 C694 182 694 138 710 138 L714 138" fill="none" stroke="#6e7781" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <rect x="718" y="42" width="144" height="166" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(776 58) scale(1.1667)" fill="none" stroke="#59636e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878"/>
+  </g>
+  <text x="790" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">ChatGPT</text>
+  <text x="790" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif">Private API</text>
+  <rect x="734" y="142" width="112" height="22" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="790" y="157" text-anchor="middle" font-size="10.5" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">Responses API</text>
+  <rect x="734" y="170" width="112" height="22" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="790" y="185" text-anchor="middle" font-size="10.5" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">Image API</text>
+</svg>

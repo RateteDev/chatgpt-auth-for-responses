@@ -23,14 +23,23 @@
 
 # chatgpt-auth-for-responses
 
-Codex CLIの認証で、ChatGPTの非公開APIをBunから使う。
+Codex CLIの認証でChatGPTの非公開APIをBunから呼び出すライブラリとCLIです。
 
-- 🔑 Codex CLIの認証を利用
-- 🖼️ `imagegen` で画像を生成・編集
-- 🧩 Responses API・画像API向けライブラリ
+- 🔑 Codex CLIの認証をそのまま利用
+- 🖼️ `imagegen` コマンドで画像を生成・編集
+- 🧩 Responses APIと画像API向けのライブラリ
 - 🤖 エージェントスキルを2つ同梱
 
-Node.jsでは動きません。Bunが必要です。
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/flow-light.svg">
+    <img src="assets/flow-light.svg" alt="codex login が保存する ~/.codex/auth.json を @ratetedev/chatgpt-auth-for-responses が読み取り、トークン更新とヘッダー付与を行って imagegen CLI や Bun アプリから ChatGPT の非公開 Responses API と Image API を呼び出す構成図">
+  </picture>
+</p>
+
+動作にはBun（1.4.0以上）が必要です。
+Node.jsでは動きません。
 
 ## 画像を作る
 
@@ -52,13 +61,14 @@ imagegen "青空の下の猫"
 bun add @ratetedev/chatgpt-auth-for-responses
 ```
 
-認証やAPIの制約は[Codex非公開APIスキル](skills/codex-private-api/SKILL.md)で確認できます。
+APIの制約やコード例は[Codex非公開APIスキル](skills/codex-private-api/SKILL.md)にまとめています。
 
-接続先はOpenAIの公開APIではなくChatGPTの非公開APIであるため、挙動が変わる可能性があります。
+接続先はOpenAIの公開APIではなくChatGPTの非公開APIです。
+仕様や挙動が予告なく変わる可能性があります。
 
 ## スキル
 
-使用するものをエージェントのスキル置き場へ配置してください。
+使いたいスキルをエージェントのスキルディレクトリへ配置してください。
 
 <table>
   <tr>

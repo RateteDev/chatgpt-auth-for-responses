@@ -1,8 +1,8 @@
-# 会話履歴を送る
+# 会話履歴
 
-会話履歴では、過去の `user` メッセージに `input_text`、過去の `assistant` メッセージに `output_text` を使います。`assistant` に `input_text` を渡すと400になります。
-
-`assistant` メッセージには、SDKの `ResponseOutputMessage` 型に合わせて `id`、`status`、`type` も付けます。
+過去の `user` メッセージには `input_text` を指定します。
+過去の `assistant` メッセージには `output_text` を指定してください（`input_text` を渡すと400になります）。
+あわせて `assistant` メッセージには `ResponseOutputMessage` 型に沿って `type`・`id`・`status` も含めます。
 
 ```ts
 const stream = await client.responses.create({

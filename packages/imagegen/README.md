@@ -2,9 +2,10 @@
 
 <a href="https://www.npmjs.com/package/@ratetedev/imagegen"><img src="https://img.shields.io/npm/v/@ratetedev/imagegen?color=CB3837&logo=npm" alt="バージョン: @ratetedev/imagegen"></a>
 
-Codex CLIの認証で、ChatGPTの画像APIから画像を生成・編集するコマンドです。
+Codex CLIの認証を使ってChatGPTの画像APIから画像を生成・編集できるCLIです。
 
-Node.jsでは動きません。BunとCodex CLIが必要です。
+動作にはBun（1.4.0以上）とCodex CLIが必要です。
+Node.jsでは動きません。
 
 ```sh
 # Codex CLIでログインする（~/.codex/auth.json に認証ファイルが保存される）
@@ -15,11 +16,12 @@ bun add -g @ratetedev/imagegen
 imagegen "青空の下の猫"
 ```
 
-引数は `imagegen --help` で確認できます。
+オプションや使い方は `imagegen --help` で確認できます。
 
-接続先はOpenAIの公開APIではなくChatGPTの非公開APIであるため、挙動が変わる可能性があります。
+接続先はOpenAIの公開APIではなくChatGPTの非公開APIです。
+仕様や挙動が予告なく変わる可能性があります。
 
-詳しくは[リポジトリのREADME](https://github.com/RateteDev/chatgpt-auth-for-responses#readme)を参照してください。
+ライブラリや同梱スキルの詳細は[リポジトリのREADME](https://github.com/RateteDev/chatgpt-auth-for-responses#readme)に記載しています。
 
 ## ライセンス
 

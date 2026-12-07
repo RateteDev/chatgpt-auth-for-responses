@@ -23,14 +23,23 @@
 
 # chatgpt-auth-for-responses
 
-Use ChatGPT's private API from Bun with your Codex CLI authentication.
+Call ChatGPT's private APIs from Bun using your Codex CLI credentials.
 
 - 🔑 Reuse your Codex CLI authentication
 - 🖼️ Generate and edit images with `imagegen`
-- 🧩 Library for the Responses API and the image API
-- 🤖 Bundles two agent skills
+- 🧩 Library for the Responses API and Image API
+- 🤖 Includes two agent skills
 
-It does not run on Node.js. Bun is required.
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/flow-en-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/flow-en-light.svg">
+    <img src="../../assets/flow-en-light.svg" alt="Flow diagram showing how codex login saves ~/.codex/auth.json, @ratetedev/chatgpt-auth-for-responses refreshes tokens and adds headers, and imagegen CLI or Bun apps call ChatGPT private Responses and Image APIs">
+  </picture>
+</p>
+
+Requires Bun (1.4.0 or later).
+Node.js is not supported.
 
 ## Generate an image
 
@@ -52,9 +61,10 @@ imagegen "a cat under a blue sky"
 bun add @ratetedev/chatgpt-auth-for-responses
 ```
 
-See the [Codex private API skill](../../skills/codex-private-api/SKILL.md) for authentication and API constraints.
+See the [Codex private API skill](../../skills/codex-private-api/SKILL.md) for API constraints and code examples.
 
-The endpoint is not OpenAI's public API but ChatGPT's private API, so its behavior may change.
+Requests go to ChatGPT's private API rather than OpenAI's public API.
+Behavior may change without notice.
 
 ## Skills
 

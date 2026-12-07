@@ -2,9 +2,10 @@
 
 <a href="https://www.npmjs.com/package/@ratetedev/chatgpt-auth-for-responses"><img src="https://img.shields.io/npm/v/@ratetedev/chatgpt-auth-for-responses?color=CB3837&logo=npm" alt="バージョン: @ratetedev/chatgpt-auth-for-responses"></a>
 
-Codex CLIの認証で、ChatGPTの非公開Responses APIと画像APIをBunから呼ぶライブラリです。
+Codex CLIの認証を使ってChatGPTの非公開Responses APIと画像APIをBunから呼び出すライブラリです。
 
-Node.jsでは動きません。BunとCodex CLIが必要です。
+動作にはBun（1.4.0以上）とCodex CLIが必要です。
+Node.jsでは動きません。
 
 ```sh
 # Codex CLIでログインする（~/.codex/auth.json に認証ファイルが保存される）
@@ -23,9 +24,11 @@ const images = createCodexImagesClient(auth);
 const response = await images.generate({ prompt: "青空の下の猫" });
 ```
 
-接続先はOpenAIの公開APIではなくChatGPTの非公開APIであるため、挙動が変わる可能性があります。
+接続先はOpenAIの公開APIではなくChatGPTの非公開APIです。
+仕様や挙動が予告なく変わる可能性があります。
 
-認証やAPIの制約は[Codex非公開APIスキル](https://github.com/RateteDev/chatgpt-auth-for-responses/blob/main/skills/codex-private-api/SKILL.md)で確認できます。画像を作るだけなら[@ratetedev/imagegen](https://www.npmjs.com/package/@ratetedev/imagegen)を使います。
+認証とAPI制約の詳細は[Codex非公開APIスキル](https://github.com/RateteDev/chatgpt-auth-for-responses/blob/main/skills/codex-private-api/SKILL.md)にまとめています。
+画像を生成・編集するだけならCLI版の[@ratetedev/imagegen](https://www.npmjs.com/package/@ratetedev/imagegen)が手軽です。
 
 ## ライセンス
 
